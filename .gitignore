@@ -17,3 +17,29 @@ build/
 *.d
 *.axf
 *.map
+
+# PreScan / Simulink generated caches, local backups and crash reports
+slprj/
+*.slxc
+*_sfun.mexw64
+*.slx.r*
+*.asv
+*.bak
+ErrorReport_*.zip
+
+# Stage 03: restore licensed/stock PreScan dependencies locally; keep curated evidence separately
+stages/stage-03/campus_v2x_system/experiments/**/Models/
+stages/stage-03/campus_v2x_system/experiments/**/Resources/
+stages/stage-03/campus_v2x_system/experiments/**/cameras/
+stages/stage-03/campus_v2x_system/experiments/**/PBCameraPlugin/
+stages/stage-03/campus_v2x_system/experiments/**/V2XPlugin/
+stages/stage-03/campus_v2x_system/experiments/**/Intelligent Traffic Module Plugin/
+stages/stage-03/campus_v2x_system/experiments/**/RemoteViewerPlugin/
+stages/stage-03/campus_v2x_system/experiments/**/Vissim/
+stages/stage-03/campus_v2x_system/experiments/**/Temp/
+stages/stage-03/campus_v2x_system/experiments/**/Results/
+stages/stage-03/campus_v2x_system/experiments/**/results_*/
+stages/stage-03/campus_v2x_system/experiments/**/*.pb
+stages/stage-03/campus_v2x_system/experiments/**/*.pepb
+stages/stage-03/campus_v2x_system/experiments/**/*_hash.mat
+stages/stage-03/campus_v2x_system/experiments/**/*.log

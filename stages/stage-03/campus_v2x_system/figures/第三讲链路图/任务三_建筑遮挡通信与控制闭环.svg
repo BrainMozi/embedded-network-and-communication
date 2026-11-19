@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1050" viewBox="0 0 1800 1050">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#4C78A8"/></marker>
+    <marker id="arrowOrange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#D98A2B"/></marker>
+    <marker id="arrowGrey" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#98A2B3"/></marker>
+    <style>
+      text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243447}
+      .title{font-size:36px;font-weight:700;fill:#16324F}.subtitle{font-size:21px;fill:#5D6B7A}
+      .group{font-size:21px;font-weight:700;fill:#4C78A8}.nodeTitle{font-size:24px;font-weight:700}
+      .detail{font-size:19px;fill:#526171}.small{font-size:18px;fill:#667085}.port{font-size:18px;fill:#4C78A8}
+      .box{stroke-width:2.5;rx:14;ry:14}.flow{fill:none;stroke:#4C78A8;stroke-width:3;marker-end:url(#arrow)}
+      .control{fill:none;stroke:#D98A2B;stroke-width:3.2;marker-end:url(#arrowOrange)}
+      .feedback{fill:none;stroke:#98A2B3;stroke-width:2.5;stroke-dasharray:9 8;marker-end:url(#arrowGrey)}
+    </style>
+  </defs>
+  <rect width="1800" height="1050" fill="#FFFFFF"/>
+  <text x="60" y="64" class="title">任务三｜建筑遮挡下的信标接收与控制闭环</text>
+  <text x="60" y="103" class="subtitle">关键改线：用 SchoolBeacon.firstRxT 替换人工设定的 SchoolMapLateT，使通信结果真正进入规划器</text>
+  <line x1="60" y1="130" x2="1740" y2="130" stroke="#D8E2EC" stroke-width="2"/>
+  <text x="45" y="178" class="group">场景与信道输入</text>
+  <text x="350" y="178" class="group">通信接收判定</text>
+  <text x="690" y="178" class="group">输出与接口替换</text>
+  <text x="1030" y="178" class="group">原有规划控制链路</text>
+
+  <rect x="45" y="220" width="250" height="104" class="box" fill="#EDF4FB" stroke="#4C78A8"/>
+  <text x="170" y="259" text-anchor="middle" class="nodeTitle">CampusClock + egoX</text>
+  <text x="170" y="294" text-anchor="middle" class="detail">仿真时间与自车位置</text>
+  <rect x="45" y="385" width="250" height="120" class="box" fill="#EDF4FB" stroke="#4C78A8"/>
+  <text x="170" y="425" text-anchor="middle" class="nodeTitle">遮挡与路径参数</text>
+  <text x="170" y="459" text-anchor="middle" class="detail">SchoolObstrOn</text>
+  <text x="170" y="488" text-anchor="middle" class="detail">SchoolBeaconPath</text>
+  <rect x="45" y="585" width="250" height="104" class="box" fill="#F3F4F6" stroke="#98A2B3"/>
+  <text x="170" y="625" text-anchor="middle" class="nodeTitle">建筑遮挡</text>
+  <text x="170" y="659" text-anchor="middle" class="detail">改变信标接收条件</text>
+
+  <rect x="350" y="295" width="270" height="210" class="box" fill="#EDF4FB" stroke="#4C78A8"/>
+  <text x="485" y="345" text-anchor="middle" class="nodeTitle" style="font-size:28px">SchoolBeacon</text>
+  <text x="485" y="384" text-anchor="middle" class="detail">学校区域信标信道模型</text>
+  <line x1="385" y1="409" x2="585" y2="409" stroke="#BCD0E3"/>
+  <text x="485" y="449" text-anchor="middle" class="detail">判断遮挡、传播路径</text>
+  <text x="485" y="480" text-anchor="middle" class="detail">以及首次成功接收时刻</text>
+  <path d="M295 272 H325 V350 H346" class="flow"/>
+  <path d="M295 445 H346" class="flow"/>
+  <path d="M295 637 H325 V480 H346" class="feedback"/>
+
+  <rect x="690" y="220" width="270" height="120" class="box" fill="#EAF6F3" stroke="#3A8D7C"/>
+  <text x="825" y="262" text-anchor="middle" class="nodeTitle">firstRxT</text>
+  <text x="825" y="297" text-anchor="middle" class="detail">首次收到信标的时刻</text>
+  <text x="825" y="324" text-anchor="middle" class="small">接入 SchoolPlanner 第 8 输入</text>
+  <path d="M620 350 H655 V280 H686" class="flow"/>
+  <rect x="690" y="405" width="270" height="100" class="box" fill="#F3F4F6" stroke="#98A2B3"/>
+  <text x="825" y="444" text-anchor="middle" class="nodeTitle">blockedNow</text>
+  <text x="825" y="478" text-anchor="middle" class="detail">当前遮挡状态 → 日志记录</text>
+  <path d="M620 455 H686" class="flow"/>
+
+  <rect x="690" y="590" width="270" height="108" class="box" fill="#F8F9FA" stroke="#B3BAC4" stroke-dasharray="8 6"/>
+  <text x="825" y="630" text-anchor="middle" class="nodeTitle" style="fill:#7A8491">SchoolMapLateT</text>
+  <text x="825" y="665" text-anchor="middle" class="detail">原人工常量：不再作为输入</text>
+  <line x1="735" y1="613" x2="916" y2="680" stroke="#C76B5D" stroke-width="3"/>
+  <path d="M960 644 H995 V530" fill="none" stroke="#B3BAC4" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <path d="M986 521 L1004 539 M1004 521 L986 539" stroke="#C76B5D" stroke-width="3"/>
+
+  <rect x="1030" y="270" width="330" height="360" class="box" fill="#FFF4E5" stroke="#D98A2B" stroke-width="3"/>
+  <text x="1195" y="320" text-anchor="middle" class="nodeTitle" style="font-size:29px">SchoolPlanner</text>
+  <text x="1195" y="358" text-anchor="middle" class="detail">复用任务二的限速规划器</text>
+  <line x1="1065" y1="384" x2="1325" y2="384" stroke="#E7C28E"/>
+  <text x="1070" y="427" class="detail">第 8 输入：地图可用时刻</text>
+  <text x="1070" y="470" class="detail">根据 firstRxT 判断信息状态</text>
+  <text x="1070" y="513" class="detail">重新确定预减速起点</text>
+  <text x="1070" y="556" class="detail">生成加速度与车辆状态</text>
+  <text x="1195" y="603" text-anchor="middle" class="small">同时接收 SELF 反馈与 CampusClock</text>
+  <path d="M960 280 H995 V405 H1026" class="control"/>
+  <rect x="970" y="202" width="390" height="48" rx="10" ry="10" fill="#FFF4E5" stroke="#D98A2B"/>
+  <text x="1165" y="233" text-anchor="middle" class="small" style="fill:#A7661E;font-weight:700">关键：通信输出替代人工时间常量</text>
+
+  <rect x="1450" y="335" width="300" height="104" class="box" fill="#FFF4E5" stroke="#D98A2B"/>
+  <text x="1600" y="375" text-anchor="middle" class="nodeTitle">SchoolCtrlSwitch</text>
+  <text x="1600" y="410" text-anchor="middle" class="detail">接入当前学校区域控制器</text>
+  <path d="M1360 387 H1446" class="control"/>
+  <rect x="1450" y="535" width="300" height="104" class="box" fill="#FFF4E5" stroke="#D98A2B"/>
+  <text x="1600" y="575" text-anchor="middle" class="nodeTitle">STATE_Audi</text>
+  <text x="1600" y="610" text-anchor="middle" class="detail">执行规划后的车辆状态</text>
+  <path d="M1600 439 V531" class="control"/>
+  <rect x="1450" y="720" width="300" height="104" class="box" fill="#F3F4F6" stroke="#98A2B3"/>
+  <text x="1600" y="760" text-anchor="middle" class="nodeTitle">PreScan 世界更新</text>
+  <text x="1600" y="794" text-anchor="middle" class="detail">位置反馈与三维展示</text>
+  <path d="M1600 639 V716" class="control"/>
+  <path d="M1600 824 V852 H320 V272 H299" class="feedback"/>
+
+  <rect x="330" y="880" width="1140" height="64" rx="12" ry="12" fill="#EDF4FB" stroke="#BCD0E3"/>
+  <text x="900" y="921" text-anchor="middle" class="nodeTitle" style="fill:#365F88">建筑遮挡 → 首次接收时刻 → 地图可用时间 → 制动起点 → 车辆运动</text>
+  <text x="60" y="995" class="small">验证重点：firstRxT 是否随遮挡条件变化，以及该变化是否经 SchoolPlanner 传导到加速度和 STATE，而非只停留在通信日志中。</text>
+</svg>

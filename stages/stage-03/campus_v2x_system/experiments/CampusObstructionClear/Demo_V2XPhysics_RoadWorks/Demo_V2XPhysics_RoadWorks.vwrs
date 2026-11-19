@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<ViewerSettings>
+	<Viewers>
+		<Viewer1 camera="ISO"/>
+		<Viewer2 camera="DriverView"/>
+		<Viewer3 camera="DriverView"/>
+		<Viewer4 camera="Overview"/>
+	</Viewers>
+	<Layout>
+		<splitter horizontal="True" left="970" right="0"/>
+		<splitter2 horizontal="True" left="485" right="485"/>
+		<splitter3 horizontal="False" left="255" right="254"/>
+	</Layout>
+</ViewerSettings>

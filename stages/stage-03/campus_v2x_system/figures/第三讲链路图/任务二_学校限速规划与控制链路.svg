@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1050" viewBox="0 0 1800 1050">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#4C78A8"/></marker>
+    <marker id="arrowOrange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#D98A2B"/></marker>
+    <marker id="arrowGrey" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#98A2B3"/></marker>
+    <style>
+      text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243447}
+      .title{font-size:36px;font-weight:700;fill:#16324F}.subtitle{font-size:21px;fill:#5D6B7A}
+      .group{font-size:21px;font-weight:700;fill:#4C78A8}.nodeTitle{font-size:24px;font-weight:700}
+      .detail{font-size:19px;fill:#526171}.small{font-size:18px;fill:#667085}.port{font-size:18px;fill:#4C78A8}
+      .box{stroke-width:2.5;rx:14;ry:14}.flow{fill:none;stroke:#4C78A8;stroke-width:3;marker-end:url(#arrow)}
+      .control{fill:none;stroke:#D98A2B;stroke-width:3.2;marker-end:url(#arrowOrange)}
+      .feedback{fill:none;stroke:#98A2B3;stroke-width:2.5;stroke-dasharray:9 8;marker-end:url(#arrowGrey)}
+    </style>
+  </defs>
+  <rect width="1800" height="1050" fill="#FFFFFF"/>
+  <text x="60" y="64" class="title">任务二｜学校区域限速的信息输入与规划控制链路</text>
+  <text x="60" y="103" class="subtitle">将地图限速规则转化为“巡航—提前减速—区内限速—出区恢复”的可执行轨迹</text>
+  <line x1="60" y1="130" x2="1740" y2="130" stroke="#D8E2EC" stroke-width="2"/>
+  <text x="60" y="176" class="group">① 地图信息与运行参数</text>
+  <text x="60" y="482" class="group">② 自车状态反馈</text>
+  <text x="60" y="742" class="group">③ 仿真时钟</text>
+
+  <rect x="60" y="205" width="320" height="190" class="box" fill="#EDF4FB" stroke="#4C78A8"/>
+  <text x="220" y="248" text-anchor="middle" class="nodeTitle">学校区域信息输入</text>
+  <text x="95" y="291" class="detail">SchoolInfoMode：信息模式</text>
+  <text x="95" y="330" class="detail">SchoolCruiseMps：巡航速度</text>
+  <text x="95" y="369" class="detail">SchoolMapLateT：地图可用时刻</text>
+
+  <rect x="60" y="515" width="280" height="96" class="box" fill="#EDF4FB" stroke="#4C78A8"/>
+  <text x="200" y="553" text-anchor="middle" class="nodeTitle">Audi SELF</text>
+  <text x="200" y="585" text-anchor="middle" class="detail">自车位置、姿态与速度</text>
+  <rect x="420" y="515" width="280" height="96" class="box" fill="#EDF4FB" stroke="#4C78A8"/>
+  <text x="560" y="553" text-anchor="middle" class="nodeTitle">SELF_Demux</text>
+  <text x="560" y="585" text-anchor="middle" class="detail">拆分状态信号</text>
+  <rect x="770" y="515" width="270" height="96" class="box" fill="#EAF6F3" stroke="#3A8D7C"/>
+  <text x="905" y="553" text-anchor="middle" class="nodeTitle">FeedbackDelay</text>
+  <text x="905" y="585" text-anchor="middle" class="detail">x / y / z / v</text>
+  <path d="M340 563 H416" class="flow"/><path d="M700 563 H766" class="flow"/>
+
+  <rect x="60" y="772" width="320" height="88" class="box" fill="#EDF4FB" stroke="#4C78A8"/>
+  <text x="220" y="808" text-anchor="middle" class="nodeTitle">CampusClock</text>
+  <text x="220" y="839" text-anchor="middle" class="detail">提供统一仿真时间 t</text>
+
+  <rect x="1110" y="300" width="330" height="400" class="box" fill="#FFF4E5" stroke="#D98A2B" stroke-width="3"/>
+  <text x="1275" y="350" text-anchor="middle" class="nodeTitle" style="font-size:29px">SchoolPlanner</text>
+  <text x="1275" y="388" text-anchor="middle" class="detail">学校区域速度规划器</text>
+  <line x1="1145" y1="414" x2="1405" y2="414" stroke="#E7C28E"/>
+  <text x="1150" y="458" class="detail">① 巡航：保持目标车速</text>
+  <text x="1150" y="503" class="detail">② 提前减速：计算制动起点</text>
+  <text x="1150" y="548" class="detail">③ 区内限速：跟踪限制速度</text>
+  <text x="1150" y="593" class="detail">④ 出区恢复：平顺回到巡航</text>
+  <text x="1275" y="652" text-anchor="middle" class="small">state / a / mode / vLimit / vTarget</text>
+  <text x="1275" y="679" text-anchor="middle" class="small">xb / mapOK</text>
+  <path d="M380 300 H1060 V355 H1106" class="flow"/>
+  <path d="M1040 563 H1060 V510 H1106" class="flow"/>
+  <path d="M380 816 H1060 V640 H1106" class="flow"/>
+  <text x="1000" y="338" class="port">规则</text><text x="1000" y="493" class="port">反馈</text><text x="1000" y="623" class="port">时间</text>
+
+  <rect x="1510" y="370" width="240" height="108" class="box" fill="#FFF4E5" stroke="#D98A2B"/>
+  <text x="1630" y="411" text-anchor="middle" class="nodeTitle">SchoolCtrlSwitch</text>
+  <text x="1630" y="446" text-anchor="middle" class="detail">选择当前控制策略</text>
+  <path d="M1440 424 H1506" class="control"/>
+  <rect x="1510" y="580" width="240" height="108" class="box" fill="#FFF4E5" stroke="#D98A2B"/>
+  <text x="1630" y="622" text-anchor="middle" class="nodeTitle">STATE_Audi</text>
+  <text x="1630" y="657" text-anchor="middle" class="detail">写回规划后的车辆状态</text>
+  <path d="M1630 478 V576" class="control"/>
+  <rect x="1510" y="772" width="240" height="96" class="box" fill="#F3F4F6" stroke="#98A2B3"/>
+  <text x="1630" y="810" text-anchor="middle" class="nodeTitle">PreScan 世界更新</text>
+  <text x="1630" y="842" text-anchor="middle" class="detail">车辆运动与三维展示</text>
+  <path d="M1630 688 V768" class="control"/>
+
+  <rect x="1110" y="772" width="330" height="88" class="box" fill="#F8F9FA" stroke="#98A2B3" stroke-dasharray="8 6"/>
+  <text x="1275" y="808" text-anchor="middle" class="nodeTitle">CampusDrive</text>
+  <text x="1275" y="839" text-anchor="middle" class="detail">原控制器：保留为备用/对照支路</text>
+  <path d="M1440 816 H1475 V455 H1506" class="feedback"/>
+  <path d="M1630 868 V930 H395 V650 H200 V615" class="feedback"/>
+  <text x="850" y="961" text-anchor="middle" class="small">主链路使用 SchoolPlanner；开关仅用于切换策略，反馈虚线表示进入下一仿真周期。</text>
+  <rect x="60" y="986" width="1680" height="1" fill="#D8E2EC"/>
+  <text x="60" y="1022" class="small">验证重点：限速信息是否改变目标速度与制动起点，以及规划状态是否经开关实际写入 STATE。</text>
+</svg>

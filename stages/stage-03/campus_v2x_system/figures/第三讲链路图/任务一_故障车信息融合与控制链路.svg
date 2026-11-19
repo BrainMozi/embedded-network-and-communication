@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1050" viewBox="0 0 1800 1050">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#4C78A8"/></marker>
+    <marker id="arrowOrange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#D98A2B"/></marker>
+    <marker id="arrowGrey" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#98A2B3"/></marker>
+    <style>
+      text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243447}
+      .title{font-size:36px;font-weight:700;fill:#16324F}.subtitle{font-size:21px;fill:#5D6B7A}
+      .group{font-size:21px;font-weight:700;fill:#4C78A8}.nodeTitle{font-size:24px;font-weight:700}
+      .detail{font-size:19px;fill:#526171}.small{font-size:18px;fill:#667085}.port{font-size:18px;fill:#4C78A8}
+      .box{stroke-width:2.5;rx:14;ry:14}.flow{fill:none;stroke:#4C78A8;stroke-width:3;marker-end:url(#arrow)}
+      .control{fill:none;stroke:#D98A2B;stroke-width:3.2;marker-end:url(#arrowOrange)}
+      .feedback{fill:none;stroke:#98A2B3;stroke-width:2.5;stroke-dasharray:9 8;marker-end:url(#arrowGrey)}
+    </style>
+  </defs>
+  <rect width="1800" height="1050" fill="#FFFFFF"/>
+  <text x="60" y="64" class="title">任务一｜故障车场景的信息融合与停车控制链路</text>
+  <text x="60" y="103" class="subtitle">故障事件与前向测距共同进入规划器，规划状态通过 STATE 写回自车</text>
+  <line x1="60" y1="130" x2="1740" y2="130" stroke="#D8E2EC" stroke-width="2"/>
+  <text x="60" y="174" class="group">① 故障车事件与 V2X 消息</text>
+  <text x="60" y="462" class="group">② 自车本地前向观测</text>
+  <text x="60" y="718" class="group">③ 自车状态反馈</text>
+
+  <rect x="60" y="200" width="280" height="112" class="box" fill="#EDF4FB" stroke="#4C78A8"/>
+  <text x="200" y="241" text-anchor="middle" class="nodeTitle">FaultLeadDrive</text>
+  <text x="200" y="274" text-anchor="middle" class="detail">故障车运动与事件生成</text>
+  <text x="200" y="299" text-anchor="middle" class="small">event / claimedX / leadV</text>
+  <rect x="60" y="352" width="280" height="70" class="box" fill="#F3F4F6" stroke="#98A2B3"/>
+  <text x="200" y="395" text-anchor="middle" class="nodeTitle">STATE_BMW</text>
+  <path d="M200 312 V348" class="control"/>
+  <text x="218" y="339" class="small">驱动故障车</text>
+
+  <rect x="400" y="200" width="280" height="112" class="box" fill="#EDF4FB" stroke="#4C78A8"/>
+  <text x="540" y="239" text-anchor="middle" class="nodeTitle">FaultDeliveredDENM</text>
+  <text x="540" y="272" text-anchor="middle" class="detail">消息交付与时效建模</text>
+  <text x="540" y="298" text-anchor="middle" class="small">t / event / senderX / linkMode</text>
+  <rect x="740" y="200" width="280" height="112" class="box" fill="#EAF6F3" stroke="#3A8D7C"/>
+  <text x="880" y="240" text-anchor="middle" class="nodeTitle">交付消息</text>
+  <text x="880" y="275" text-anchor="middle" class="detail">valid / msgX / msgAge</text>
+  <text x="880" y="300" text-anchor="middle" class="small">有效位 · 声明位置 · 消息年龄</text>
+  <path d="M340 244 H396" class="flow"/><path d="M680 244 H736" class="flow"/>
+  <text x="352" y="226" class="port">事件</text>
+
+  <rect x="60" y="492" width="280" height="100" class="box" fill="#EDF4FB" stroke="#4C78A8"/>
+  <text x="200" y="532" text-anchor="middle" class="nodeTitle">Audi / BMW SELF</text>
+  <text x="200" y="565" text-anchor="middle" class="detail">车辆状态输入</text>
+  <rect x="400" y="492" width="280" height="100" class="box" fill="#EDF4FB" stroke="#4C78A8"/>
+  <text x="540" y="530" text-anchor="middle" class="nodeTitle">FaultRadarProxy</text>
+  <text x="540" y="562" text-anchor="middle" class="detail">前向测距代理（非原生 TIS）</text>
+  <rect x="740" y="480" width="280" height="124" class="box" fill="#EAF6F3" stroke="#3A8D7C"/>
+  <text x="880" y="518" text-anchor="middle" class="nodeTitle">FaultSelectTIS</text>
+  <text x="880" y="550" text-anchor="middle" class="detail">目标选择与本地观测延迟</text>
+  <text x="880" y="580" text-anchor="middle" class="small">range / theta / targetId</text>
+  <path d="M340 542 H396" class="flow"/><path d="M680 542 H736" class="flow"/>
+
+  <rect x="60" y="748" width="280" height="100" class="box" fill="#EDF4FB" stroke="#4C78A8"/>
+  <text x="200" y="788" text-anchor="middle" class="nodeTitle">Audi SELF</text>
+  <text x="200" y="820" text-anchor="middle" class="detail">自车位置、姿态与速度</text>
+  <rect x="400" y="748" width="280" height="100" class="box" fill="#EDF4FB" stroke="#4C78A8"/>
+  <text x="540" y="788" text-anchor="middle" class="nodeTitle">SELF_Demux</text>
+  <text x="540" y="820" text-anchor="middle" class="detail">拆分状态信号</text>
+  <rect x="740" y="748" width="280" height="100" class="box" fill="#EAF6F3" stroke="#3A8D7C"/>
+  <text x="880" y="788" text-anchor="middle" class="nodeTitle">FeedbackDelay</text>
+  <text x="880" y="820" text-anchor="middle" class="detail">x / y / z / v（上一周期）</text>
+  <path d="M340 798 H396" class="flow"/><path d="M680 798 H736" class="flow"/>
+
+  <rect x="1090" y="340" width="350" height="350" class="box" fill="#FFF4E5" stroke="#D98A2B" stroke-width="3"/>
+  <text x="1265" y="387" text-anchor="middle" class="nodeTitle" style="font-size:27px">FaultPredictivePlanner</text>
+  <text x="1265" y="425" text-anchor="middle" class="detail">双源信息融合与停车规划</text>
+  <line x1="1125" y1="449" x2="1405" y2="449" stroke="#E7C28E"/>
+  <text x="1130" y="488" class="detail">• 消息有效性与时效检查</text>
+  <text x="1130" y="530" class="detail">• 本地观测 / V2X 信息选择</text>
+  <text x="1130" y="572" class="detail">• 固定时域五次多项式停车</text>
+  <text x="1130" y="614" class="detail">• 加速度平滑与状态推进</text>
+  <text x="1265" y="660" text-anchor="middle" class="small">输出：state / a / mode / gap / source</text>
+  <path d="M1020 256 H1055 V390 H1086" class="flow"/>
+  <path d="M1020 542 H1086" class="flow"/>
+  <path d="M1020 798 H1055 V640 H1086" class="flow"/>
+  <text x="1030" y="374" class="port">消息</text><text x="1030" y="525" class="port">测距</text><text x="1030" y="622" class="port">反馈</text>
+
+  <rect x="1510" y="425" width="240" height="112" class="box" fill="#FFF4E5" stroke="#D98A2B"/>
+  <text x="1630" y="470" text-anchor="middle" class="nodeTitle">STATE_Audi</text>
+  <text x="1630" y="505" text-anchor="middle" class="detail">写回自车下一状态</text>
+  <path d="M1440 481 H1506" class="control"/>
+  <rect x="1510" y="650" width="240" height="112" class="box" fill="#F3F4F6" stroke="#98A2B3"/>
+  <text x="1630" y="690" text-anchor="middle" class="nodeTitle">PreScan 世界更新</text>
+  <text x="1630" y="724" text-anchor="middle" class="detail">演员 · 传感器 · 可视化</text>
+  <path d="M1630 537 V646" class="control"/>
+  <path d="M1630 762 V908 H200 V852" class="feedback"/>
+  <text x="895" y="939" text-anchor="middle" class="small">虚线：进入下一仿真周期，形成“状态反馈—规划—STATE 执行”的闭环（控制周期 0.01 s）</text>
+  <rect x="60" y="970" width="1680" height="1" fill="#D8E2EC"/>
+  <text x="60" y="1008" class="small">验证重点：消息是否到达、信息来源是否切换、规划加速度是否生成，以及自车状态是否随规划结果更新。</text>
+</svg>

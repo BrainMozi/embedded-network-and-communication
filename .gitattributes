@@ -7,3 +7,14 @@ Makefile text eol=lf
 *.docx binary
 *.pptx binary
 *.pcap binary
+*.pex binary
+*.slx binary
+*.osgb binary
+*.ps3d binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.csv text eol=lf
+*.m text eol=lf
+*.cmd text eol=crlf

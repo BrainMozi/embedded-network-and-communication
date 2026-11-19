@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<ViewerSettings>
+	<Viewers>
+		<Viewer1 camera="Overview"/>
+		<Viewer2 camera="Top View"/>
+		<Viewer3 camera="Top View"/>
+		<Viewer4 camera="Overview"/>
+	</Viewers>
+	<Layout>
+		<splitter horizontal="True" left="2751" right="0"/>
+		<splitter2 horizontal="True" left="1376" right="1375"/>
+		<splitter3 horizontal="False" left="816" right="813"/>
+	</Layout>
+</ViewerSettings>

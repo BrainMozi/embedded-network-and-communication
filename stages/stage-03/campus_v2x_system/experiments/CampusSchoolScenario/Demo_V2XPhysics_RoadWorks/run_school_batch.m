@@ -1,0 +1,19 @@
+function run_school_batch()
+% Six school-scenario cases in one MATLAB session.
+% strategy: 1 = old CampusDrive logic (u1), 0 = new school policy (u3).
+cases={ ...
+ 's0_base',       0,0,16,4.5; ...
+ 's1_oldlogic',   1,0,16,4.5; ...
+ 's2_fast',       0,0,20,4.5; ...
+ 's3_bias',       0,2,16,4.5; ...
+ 's4_maplate4p5', 0,1,16,4.5; ...
+ 's5_maplate6p5', 0,1,16,6.5};
+for i=1:size(cases,1)
+    try
+        run_school_case(cases{i,1},cases{i,2},cases{i,3},cases{i,4},cases{i,5},40);
+    catch err
+        fprintf('SCHOOL_CASE_FAIL %s: %s\n',cases{i,1},err.message);
+    end
+end
+disp('SCHOOL_BATCH_DONE');
+end
